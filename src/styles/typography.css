@@ -1,0 +1,105 @@
+/* ------------------------------------------------------------------
+   SeasonOne typography — cinematic poster headlines + readable support copy
+------------------------------------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--warm-white);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+}
+
+.display {
+  font-family: "Anton", "Impact", "Arial Narrow Bold", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.018em;
+  color: var(--warm-white);
+  text-wrap: balance;
+}
+
+.display--xl {
+  font-size: clamp(2.5rem, 6vw, 5.6rem);
+  line-height: 0.9;
+}
+
+.display--lg {
+  font-size: clamp(1.9rem, 3.8vw, 3.4rem);
+  line-height: 0.94;
+}
+
+.display--md {
+  font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+  line-height: 0.96;
+}
+
+.text-red {
+  color: var(--flex-red);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: "Inter", "Manrope", system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted-grey);
+  line-height: 1.2;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--flex-red);
+  flex: none;
+}
+
+.lede {
+  max-width: 56ch;
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  line-height: 1.62;
+  color: rgba(245, 240, 233, 0.8);
+}
+
+.body-copy {
+  max-width: 52ch;
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: rgba(245, 240, 233, 0.74);
+}
+
+.mono {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-grey);
+}
+
+@media (max-width: 480px) {
+  .eyebrow {
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+  }
+}

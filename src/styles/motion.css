@@ -1,0 +1,340 @@
+/* ==================================================================
+   SeasonOne — shared motion system
+   One set of keyframes, easing curves and durations for every page.
+   The values match the Hero entrance (22px rise, 0.5s, ease-out curve)
+   so every page feels like the same film.
+
+   The scroll-reveal states are switched on by src/animations/animations.js.
+   Hidden styles exist only while <html> has .has-reveal, so content stays
+   visible if the script fails or does not run.
+================================================================== */
+:root {
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-cinematic-in: cubic-bezier(0.4, 0, 1, 1);
+  --motion-fast: 200ms;
+  --motion-base: 320ms;
+  --motion-reveal: 500ms;
+  --motion-reveal-slow: 700ms;
+  --motion-modal: 380ms;
+  --motion-modal-out: 220ms;
+  --motion-hover: 900ms;
+  --motion-distance: 22px;
+  --motion-distance-side: 28px;
+}
+
+/* ------------------------------------------------------------------
+   Hero keyframes — moved here from components.css, values unchanged.
+   The hero keeps its own Motion choreography.
+------------------------------------------------------------------- */
+@keyframes hero-glow {
+  from {
+    transform: translate3d(-2%, 1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, -2%, 0) scale(1.08);
+  }
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes hero-pan {
+  from {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.1) translate3d(-1.4%, -1%, 0);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Scroll-reveal classes (vanilla JS engine, runs on every page)
+   Usage: data-reveal="up | left | right | fade | zoom" data-delay="100"
+------------------------------------------------------------------- */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--motion-distance), 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-left {
+  from {
+    opacity: 0;
+    transform: translate3d(calc(var(--motion-distance-side) * -1), 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-right {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--motion-distance-side), 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes reveal-zoom {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.has-reveal [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-revealed {
+  animation: reveal-up var(--motion-reveal) var(--ease-cinematic) var(--reveal-delay, 0ms) both;
+  will-change: auto;
+}
+
+[data-reveal="fade"].is-revealed {
+  animation-name: reveal-fade;
+}
+
+[data-reveal="left"].is-revealed {
+  animation-name: reveal-left;
+}
+
+[data-reveal="right"].is-revealed {
+  animation-name: reveal-right;
+}
+
+[data-reveal="zoom"].is-revealed {
+  animation-name: reveal-zoom;
+  animation-duration: var(--motion-reveal-slow);
+}
+
+/* Grid item wrappers that reveal as their own card. */
+.card-reveal {
+  height: 100%;
+  min-width: 0;
+}
+
+/* ------------------------------------------------------------------
+   Media slots — subtle Netflix-style hover zoom
+   The hero keeps its own pan animation and is excluded.
+------------------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) {
+  .photo-slot--filled:not(.hero__photo) .photo-slot__img {
+    transform-origin: 50% 50%;
+    transition: transform var(--motion-hover) var(--ease-cinematic);
+  }
+
+  .photo-slot--filled:not(.hero__photo):hover .photo-slot__img {
+    transform: scale(1.045);
+  }
+
+  /* Showcase photos: slower Netflix-style hover zoom. */
+  .showcase__frame--photo .showcase__zoom .photo-slot__img {
+    transition: transform 500ms var(--ease-cinematic);
+  }
+
+  .showcase__frame--photo:hover .showcase__zoom .photo-slot__img {
+    transform: scale(1.05);
+  }
+
+  /* Saturday Night Rave photo (Bunker section 02): hover zoom. */
+  .exp-photo--rave .photo-slot__img {
+    transition: transform 500ms var(--ease-cinematic);
+  }
+
+  .exp-photo--rave:hover .photo-slot__img {
+    transform: scale(1.05);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Cards — crimson border and glow lift on hover
+------------------------------------------------------------------- */
+.bean,
+.game-card,
+.menu-card,
+.offer-card,
+.contact-card,
+.home-visit__card {
+  transition:
+    border-color var(--motion-base) var(--ease-cinematic),
+    box-shadow var(--motion-base) var(--ease-cinematic),
+    transform var(--motion-base) var(--ease-cinematic);
+}
+
+@media (hover: hover) {
+  .bean:hover,
+  .game-card:hover,
+  .menu-card:hover,
+  .offer-card:hover,
+  .contact-card:hover,
+  .home-visit__card:hover {
+    border-color: rgba(229, 9, 20, 0.6);
+    box-shadow:
+      0 22px 54px -26px rgba(229, 9, 20, 0.55),
+      0 0 0 1px rgba(229, 9, 20, 0.24);
+  }
+
+  .bean:hover,
+  .contact-card:hover,
+  .home-visit__card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* ------------------------------------------------------------------
+   CTA buttons — hover arrow slide + crimson glow
+------------------------------------------------------------------- */
+.btn__icon,
+.contact-action__arrow,
+.progress-btn__content svg {
+  transition: transform 260ms var(--ease-cinematic);
+}
+
+.btn--primary:hover,
+.progress-btn:hover,
+.contact-action--primary:hover {
+  box-shadow:
+    0 16px 40px -14px rgba(229, 9, 20, 0.9),
+    0 0 26px -8px rgba(229, 9, 20, 0.55);
+}
+
+@media (hover: hover) {
+  .btn:hover .btn__icon,
+  .contact-action:hover .contact-action__arrow,
+  .progress-btn:hover .progress-btn__content svg {
+    transform: translate(3px, -3px);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Booking modal — fade/scale in and out
+------------------------------------------------------------------- */
+@keyframes modal-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-backdrop-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes modal-panel-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.97);
+  }
+}
+
+.bk-modal {
+  animation: modal-backdrop-in 280ms var(--ease-cinematic) both;
+}
+
+.bk-modal__panel {
+  animation: modal-panel-in var(--motion-modal) var(--ease-cinematic) both;
+}
+
+.bk-modal.is-closing {
+  animation: modal-backdrop-out var(--motion-modal-out) var(--ease-cinematic-in) forwards;
+  pointer-events: none;
+}
+
+.bk-modal.is-closing .bk-modal__panel {
+  animation: modal-panel-out var(--motion-modal-out) var(--ease-cinematic-in) forwards;
+}
+
+/* ------------------------------------------------------------------
+   Reduced motion — no revealed animation, no hidden content
+------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .has-reveal [data-reveal]:not(.is-revealed) {
+    opacity: 1;
+    will-change: auto;
+  }
+
+  [data-reveal].is-revealed {
+    animation: none;
+  }
+
+  .bk-modal,
+  .bk-modal__panel,
+  .bk-modal.is-closing,
+  .bk-modal.is-closing .bk-modal__panel {
+    animation: none;
+  }
+
+  .photo-slot--filled:not(.hero__photo) .photo-slot__img,
+  .showcase__frame--photo .showcase__zoom .photo-slot__img,
+  .exp-photo--rave .photo-slot__img {
+    transition: none;
+  }
+
+  .exp-photo--rave:hover .photo-slot__img {
+    transform: none;
+  }
+
+  .bean:hover,
+  .contact-card:hover,
+  .home-visit__card:hover {
+    transform: none;
+  }
+
+  .btn:hover .btn__icon,
+  .contact-action:hover .contact-action__arrow,
+  .progress-btn:hover .progress-btn__content svg {
+    transform: none;
+  }
+}
